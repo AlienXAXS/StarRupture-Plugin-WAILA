@@ -298,10 +298,18 @@ namespace Waila::UI
 		const SDK::FVector at = actor->K2_GetActorLocation();
 
 		// Two buildings never stand in the same place, so the position says whether
-		// this one is marked already, even when the actor behind it was swapped.
+		// this one is marked already, even when the actor behind it was swapped. A
+		// rail connection's actor location may be a path point several rails share,
+		// so a rail is told apart by its actor slot instead.
 		constexpr double kSameBuildingCm = 100.0;
 		for (const GoPlace& have : m_goPlaces)
 		{
+			if (kind == Target::Rail || have.kind == Target::Rail)
+			{
+				if (kind == have.kind && actor->Index == have.actorIndex)
+					return;
+				continue;
+			}
 			const double dx = have.x - at.X, dy = have.y - at.Y, dz = have.z - at.Z;
 			if (dx * dx + dy * dy + dz * dz <= kSameBuildingCm * kSameBuildingCm)
 				return;
@@ -324,9 +332,7 @@ namespace Waila::UI
 		uint64_t key = 0;
 		const int32_t result = api->TrackPlace(&place, &key);
 		if (result == GOTO_OK)
-			m_goPlaces.push_back({ key, kind, at.X, at.Y, at.Z });
-		else
-			LOG_DEBUG("WailaUIManager::StartGoPlace: Go to Item refused the place (%d)", result);
+			m_goPlaces.push_back({ key, kind, at.X, at.Y, at.Z, actor->Index });
 	}
 
 	// Closes WAILA's places: all of them, or only those whose card's feature is off.
@@ -334,6 +340,13 @@ namespace Waila::UI
 	void WailaUIManager::CloseGoPlaces(bool all)
 	{
 		if (m_goPlaces.empty())
+			return;
+
+		// Nothing to close: leave Go to Item alone (this runs every tick).
+		bool any = all;
+		for (size_t i = 0; !any && i < m_goPlaces.size(); ++i)
+			any = !TargetOn(m_goPlaces[i].kind);
+		if (!any)
 			return;
 
 		// Keep the keys until the call got through: a place left open while Go to Item

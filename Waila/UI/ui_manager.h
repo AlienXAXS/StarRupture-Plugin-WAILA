@@ -1,6 +1,7 @@
 #pragma once
 
 #include "plugin_interface.h"
+#include <vector>
 #include "Core/raycaster.h"
 #include "crafter_detector.h"
 #include "storage_detector.h"
@@ -106,6 +107,7 @@ namespace Waila::UI
 			uint64_t key;
 			Target   kind;           // the card it started from
 			double   x, y, z;        // the building's position, to not mark it twice
+			int32_t  actorIndex;     // a rail has no position of its own: it is told apart by this
 		};
 		static constexpr size_t kMaxGoPlaces = 16;
 		std::vector<GoPlace> m_goPlaces;
