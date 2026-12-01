@@ -50,6 +50,7 @@ The Go To Target key works through the [Go to Item](https://github.com/StarRuptu
 - Visual Studio 2022 (MSVC v143, C++20)
 - [StarRupture-Plugin-SDK](https://github.com/AlienXAXS/StarRupture-Plugin-SDK)
 - StarRupture with ModLoader 1.24.0 or newer installed
+- On game build 130045, ModLoader v1.27.0 or newer keeps the Cargo Sender card and the send rates on the rail card. With an older loader whose version object map does not cover your game build, they stay off.
 
 ## Building
 
@@ -88,6 +89,8 @@ Output is placed at `build/<Configuration>/Plugins/Waila.dll`.
 | `Local SDK Server Debug/Release` | Server build using a local SDK checkout |
 
 ## Installation
+
+You can install and update WAILA from the mod loader's Browse list. To install by hand instead:
 
 1. Build the DLL (see above).
 2. Copy `Waila.dll` into the game's `Plugins/` directory alongside the other StarRupture mod DLLs.
