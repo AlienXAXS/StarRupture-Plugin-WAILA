@@ -43,7 +43,7 @@ A card shows up to twelve rows, and a long From, To or Stored row can take up to
 
 ## Go to Item
 
-The Go To Target key works through the [Go to Item](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-GoToItem) plugin, version 0.1.0 or newer. Press the key on a building and Go to Item marks it; on a production building the mark shows the item it makes. The key does nothing while the Escape menu, the map or another screen with the game's cursor is up. Without Go to Item, or with it turned off, the key does nothing and the card works as usual.
+The Go To Target key works through the [Go to Item](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-GoToItem) plugin, version 0.1.0 or newer: press it on a building and Go to Item marks it, showing the item a production building makes. Without Go to Item, or with it turned off, the key does nothing and the card works as usual. It also does nothing while the Escape menu, the map or another screen with the game's cursor is up.
 
 ## Requirements
 
