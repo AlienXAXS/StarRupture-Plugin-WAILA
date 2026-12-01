@@ -93,6 +93,7 @@ namespace Waila::UI
 		bool                  hasOutput = false;
 		FlowSlot              output;
 		std::string           outputName;  // drawn under the product's icon
+		std::string           outputItemKey; // the product's unique item name; empty when none
 		std::string           rateValue;   // "24"
 		std::string           rateUnit;    // "/min"
 		std::string           rateSub;     // "5.0s cycle"

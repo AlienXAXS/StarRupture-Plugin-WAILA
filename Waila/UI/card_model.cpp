@@ -1,6 +1,7 @@
 #include "card_model.h"
 #include "icon_cache.h"
 #include "ui_draw.h"
+#include "waila_fields.h"
 
 #include "crafter_detector.h"
 #include "storage_detector.h"
@@ -187,6 +188,8 @@ namespace Waila::UI
 		if (info.recipeOutput.IsValid())
 		{
 			out.hasOutput = true;
+			if (info.recipeOutput.itemData)
+				out.outputItemKey = Fields::UniqueNameOf(info.recipeOutput.itemData);
 			// The item's own icon, as on the storage card. The recipe's own icon is
 			// not used: some recipes carry another item's icon (the Sulphuric Acid
 			// recipe carries the Battery's) and the alternate ones carry arrows.

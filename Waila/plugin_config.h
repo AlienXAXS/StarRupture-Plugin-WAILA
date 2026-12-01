@@ -59,7 +59,7 @@ namespace WailaPluginConfig
 			"WAILA",
 			"Go To Target Key",
 			ConfigValueType::Keybind,
-			"End",
+			"MiddleMouseButton",
 			"Key that has the Go to Item plugin mark the building you are looking at. The mark stays until you reach it, close it or the building is gone"
 		}
 	};
@@ -115,11 +115,11 @@ namespace WailaPluginConfig
 			return s_self ? s_self->config->ReadBool(s_self, "WAILA", "Go To Target", true) : true;
 		}
 
-		// Copies the key name (e.g. "End", "Ctrl+End") into out; empty when unbound.
+		// Copies the key name (e.g. "MiddleMouseButton", "Ctrl+End") into out; empty when unbound.
 		static void GetGoToTargetKey(char* out, int maxLen)
 		{
-			if (!s_self || !s_self->config->ReadString(s_self, "WAILA", "Go To Target Key", out, maxLen, "End"))
-				snprintf(out, maxLen, "%s", "End");
+			if (!s_self || !s_self->config->ReadString(s_self, "WAILA", "Go To Target Key", out, maxLen, "MiddleMouseButton"))
+				snprintf(out, maxLen, "%s", "MiddleMouseButton");
 		}
 
 	private:

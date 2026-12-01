@@ -291,6 +291,9 @@ namespace Waila::UI
 		place.z           = at.Z;
 		place.actorIndex  = actor->Index;   // Go to Item re-checks the slot and class every tick
 		place.actorSerial = 0;              // the engine hands most actors no serial
+		// A production building shows the item it makes, as Go to Item's own mark
+		// for that item does. Without one the mark shows the title's first letter.
+		snprintf(place.iconItemKey, sizeof(place.iconItemKey), "%s", card.outputItemKey.c_str());
 
 		uint64_t key = 0;
 		if (api->TrackPlace(&place, &key) == GOTO_OK)
@@ -391,7 +394,10 @@ namespace Waila::UI
 		// Go To Target. A press is consumed every tick, so one made while it cannot
 		// act does not wait for later. The place closes when the switch is turned
 		// off or when its card's feature goes off.
-		const bool goRequested = m_goRequested.exchange(false);
+		// A press made while the loader overlay is open is dropped: the cursor is
+		// the overlay's and the camera is frozen, so there is nothing to aim at.
+		const bool goRequested = m_goRequested.exchange(false)
+			&& !(m_self->hooks && m_self->hooks->UI && m_self->hooks->UI->IsOverlayOpen());
 		if (m_goPlaceKey && (!m_goEnabled.load() || !TargetOn(m_goPlaceKind)))
 			CloseGoPlace();
 
