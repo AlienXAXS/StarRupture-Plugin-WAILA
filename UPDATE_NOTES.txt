@@ -1,6 +1,2 @@
-- On the rail card, a machine that ships an item out no longer counts as taking it.
-- You can now install and update WAILA from the mod loader's Browse list.
-- A machine card shows the item a recipe makes with that item's own icon, so Sulfuric Acid is no longer drawn with the Battery's icon
-- New Go To Target key (middle mouse button, the same as ping): aim at a building and press it to have the Go to Item plugin mark it; a production building's mark shows the item it makes. Needs Go to Item 0.1.0 or newer (https://github.com/StarRupture-ModLoader/StarRupture-Plugin-GoToItem); without it the key does nothing
-- On game build 130045, use ModLoader v1.27.0 or newer to keep the Cargo Sender card and the send rates on the rail card. With an older loader whose version object map does not cover your game build, they stay off.
-- Go To Target marks now stay until you untick them in Go to Item; each press adds a mark, and pressing a building that already has one adds nothing.
+- Go To Target (middle mouse, same as ping): marks the building you aim at in Go to item, with the item it makes.
+- Fixes: on the rail card, a machine that ships an item out no longer counts as taking it. Sulfuric Acid no longer shows the Battery icon.
