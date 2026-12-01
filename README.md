@@ -14,7 +14,7 @@
   - **Cargo Senders** — send interval, send progress, current item being shipped
   - **Cargo Receivers** — incoming cargo state
   - **Drone Rails** — what the machines attached to a rail's network make and take, read from the game's drone logistics, so it works with nothing moving and along the whole line, out of render range too. See [Rail card](#rail-card) <sup>[✦](#msantoro12)</sup>
-- **Go To Target** key (default End): aim at a building and press it to have the Go to Item plugin mark it. The mark follows the building and closes when you get within 10 m, when you close it, or when the building is gone. It needs [Go to Item](https://github.com/msantoro12/StarRupture-Plugin-GoToItem) 0.1.0 or newer (it also needs ModLoader 1.24.0 or newer); without it the key does nothing, and you can install it later with no WAILA restart. The key and an on/off switch are on the ModLoader config page (F2) <sup>[✦](#msantoro12)</sup>
+- **Go To Target** key (default End): aim at a building and press it to have the Go to Item plugin mark it. The mark follows the building and closes when you get within 10 m, when you close it, or when the building is gone. It needs Go to Item (see [Go to Item](#go-to-item)). The key and an on/off switch are on the ModLoader config page (F2) <sup>[✦](#msantoro12)</sup>
 - Configurable max detection distance, card scale/opacity, and optional building descriptions
 - Item and building icons come from the ModLoader's image library, which keeps one small copy of each image for every mod. A card keeps its layout while an icon is still loading. Icons are drawn sharper, and those on a drone rail card larger. Icons follow the overlay font size, and the card widens to fit them
 - Thread-safe: game tick and ImGui render thread are fully decoupled via mutex
@@ -40,6 +40,10 @@ and under them, in line with the text, **min · max · current** per minute. All
 A card shows up to twelve rows, and a long From, To or Stored row can take up to three lines. A rail with nothing linked reads "Nothing connected", and "Rail data not available" when WAILA cannot read the rail's network on this game build.
 
 **Known issue: rail totals.** The min / max / current totals on the rail card are still being worked on. On some lines, especially ones with splitters, mergers or cargo senders and receivers, the card may not show every machine or the full numbers yet. We know about it and are fixing it.
+
+## Go to Item
+
+The Go To Target key works through the [Go to Item](https://github.com/msantoro12/StarRupture-Plugin-GoToItem) plugin, version 0.1.0 or newer. Press the key on a building and Go to Item marks it. Without Go to Item, or with it turned off, the key does nothing and the card works as usual. Install or turn on Go to Item at any time and the key starts working, with no WAILA restart.
 
 ## Requirements
 
