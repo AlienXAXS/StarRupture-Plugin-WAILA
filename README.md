@@ -43,7 +43,7 @@ A card shows up to twelve rows, and a long From, To or Stored row can take up to
 
 ## Go to Item
 
-The Go To Target key works through the [Go to Item](https://github.com/msantoro12/StarRupture-Plugin-GoToItem) plugin, version 0.1.0 or newer. Press the key on a building and Go to Item marks it. Without Go to Item, or with it turned off, the key does nothing and the card works as usual. Install or turn on Go to Item at any time and the key starts working, with no WAILA restart.
+The Go To Target key works through the [Go to Item](https://github.com/msantoro12/StarRupture-Plugin-GoToItem) plugin, version 0.1.0 or newer. Press the key on a building and Go to Item marks it. Without Go to Item, or with it turned off, the key does nothing and the card works as usual.
 
 ## Requirements
 
