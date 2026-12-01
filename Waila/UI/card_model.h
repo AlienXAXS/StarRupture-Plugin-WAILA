@@ -92,11 +92,11 @@ namespace Waila::UI
 		std::vector<FlowSlot> inputs;
 		bool                  hasOutput = false;
 		FlowSlot              output;
-		std::string           outputName;  // drawn under the product's icon
+		std::string           outputName;    // drawn under the product's icon
 		std::string           outputItemKey; // the product's unique item name; empty when none
-		std::string           rateValue;   // "24"
-		std::string           rateUnit;    // "/min"
-		std::string           rateSub;     // "5.0s cycle"
+		std::string           rateValue;     // "24"
+		std::string           rateUnit;      // "/min"
+		std::string           rateSub;       // "5.0s cycle"
 
 		// Stat body — for buildings with nothing to craft.
 		std::vector<FlowSlot> stock;      // every entry has an icon

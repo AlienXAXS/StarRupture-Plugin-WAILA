@@ -396,8 +396,17 @@ namespace Waila::UI
 		// off or when its card's feature goes off.
 		// A press made while the loader overlay is open is dropped: the cursor is
 		// the overlay's and the camera is frozen, so there is nothing to aim at.
-		const bool goRequested = m_goRequested.exchange(false)
-			&& !(m_self->hooks && m_self->hooks->UI && m_self->hooks->UI->IsOverlayOpen());
+		// The same goes for the Escape menu and any screen with the game's cursor
+		// up (the map, the inventory): the default key is the game's ping button there.
+		bool goRequested = m_goRequested.exchange(false);
+		if (goRequested && m_self->hooks)
+		{
+			if (m_self->hooks->UI && m_self->hooks->UI->IsOverlayOpen())
+				goRequested = false;
+			else if (m_self->hooks->GameMenu
+				&& (m_self->hooks->GameMenu->GetUIState() & (PLUGIN_UI_PAUSE_MENU | PLUGIN_UI_CURSOR_UP)))
+				goRequested = false;
+		}
 		if (m_goPlaceKey && (!m_goEnabled.load() || !TargetOn(m_goPlaceKind)))
 			CloseGoPlace();
 
