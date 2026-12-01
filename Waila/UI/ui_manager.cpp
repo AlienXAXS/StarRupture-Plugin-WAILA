@@ -139,9 +139,9 @@ namespace Waila::UI
 			UnregisterGoKey();
 
 			// Go to Item is game thread only. A RELOAD shuts down on it; process exit
-			// does not, and then the place goes with Go to Item's own shutdown.
+			// does not, and then the places go with Go to Item's own shutdown.
 			if (m_self->hooks->Engine && m_self->hooks->Engine->IsGameThread && m_self->hooks->Engine->IsGameThread())
-				CloseGoPlace();
+				CloseGoPlaces(true);
 
 			if (m_self->hooks->UI)
 			{
@@ -274,15 +274,41 @@ namespace Waila::UI
 	// because a RELOAD can replace it; without it, without the place calls (an
 	// older Go to Item) or while a host has it off, the press does nothing. A
 	// GOTO_UNKNOWN_TARGET answer is treated the same: nothing is tracked.
+	//
+	// A press adds a place and leaves it alone: it stays until the player unticks
+	// it in Go to Item, or CloseGoPlaces closes it. A building that already has one
+	// gets no second.
 	void WailaUIManager::StartGoPlace(const Waila::UI::CardModel& card, SDK::AActor* actor, Target kind)
 	{
 		const GoToItemApi* api = GoToItem::GetIfOn();
 		if (!api || !GOTOITEM_HAS(api, TrackPlace) || !GOTOITEM_HAS(api, UntrackPlace))
 			return;
 
-		CloseGoPlace();   // one place at a time
+		// Drop the keys Go to Item no longer has (unticked, arrived, a save loaded).
+		// IsTrackedTarget comes before TrackPlace in the table, so it is there too.
+		for (size_t i = 0; i < m_goPlaces.size();)
+		{
+			const int32_t tracked = api->IsTrackedTarget(GOTO_KIND_PLACE, std::to_string(m_goPlaces[i].key).c_str());
+			if (tracked == 0 || tracked == GOTO_UNKNOWN_TARGET)
+				m_goPlaces.erase(m_goPlaces.begin() + i);
+			else
+				++i;
+		}
 
 		const SDK::FVector at = actor->K2_GetActorLocation();
+
+		// Two buildings never stand in the same place, so the position says whether
+		// this one is marked already, even when the actor behind it was swapped.
+		constexpr double kSameBuildingCm = 100.0;
+		for (const GoPlace& have : m_goPlaces)
+		{
+			const double dx = have.x - at.X, dy = have.y - at.Y, dz = have.z - at.Z;
+			if (dx * dx + dy * dy + dz * dz <= kSameBuildingCm * kSameBuildingCm)
+				return;
+		}
+		if (m_goPlaces.size() >= kMaxGoPlaces)
+			return;
+
 		GoToPlace place = {};
 		place.size = sizeof(GoToPlace);
 		snprintf(place.name, sizeof(place.name), "%s", card.title.c_str());
@@ -296,29 +322,33 @@ namespace Waila::UI
 		snprintf(place.iconItemKey, sizeof(place.iconItemKey), "%s", card.outputItemKey.c_str());
 
 		uint64_t key = 0;
-		if (api->TrackPlace(&place, &key) == GOTO_OK)
-		{
-			m_goPlaceKey  = key;
-			m_goPlaceKind = kind;
-		}
+		const int32_t result = api->TrackPlace(&place, &key);
+		if (result == GOTO_OK)
+			m_goPlaces.push_back({ key, kind, at.X, at.Y, at.Z });
+		else
+			LOG_DEBUG("WailaUIManager::StartGoPlace: Go to Item refused the place (%d)", result);
 	}
 
-	// The place closes by itself on arrival and when its actor is gone, so
-	// GOTO_UNKNOWN_TARGET here only means it already did.
-	void WailaUIManager::CloseGoPlace()
+	// Closes WAILA's places: all of them, or only those whose card's feature is off.
+	// A place already gone from Go to Item (GOTO_UNKNOWN_TARGET) counts as closed.
+	void WailaUIManager::CloseGoPlaces(bool all)
 	{
-		if (!m_goPlaceKey)
+		if (m_goPlaces.empty())
 			return;
 
-		// Keep the key until the call got through: a place left open while Go to Item
+		// Keep the keys until the call got through: a place left open while Go to Item
 		// is off is still open when it comes back, and must stay closable.
 		const GoToItemApi* api = GoToItem::GetIfOn();
 		if (!api || !GOTOITEM_HAS(api, UntrackPlace))
 			return;
-		if (api->UntrackPlace(m_goPlaceKey) == GOTO_OFF)
-			return;
-		m_goPlaceKey  = 0;
-		m_goPlaceKind = Target::None;
+
+		for (size_t i = 0; i < m_goPlaces.size();)
+		{
+			if ((all || !TargetOn(m_goPlaces[i].kind)) && api->UntrackPlace(m_goPlaces[i].key) != GOTO_OFF)
+				m_goPlaces.erase(m_goPlaces.begin() + i);
+			else
+				++i;
+		}
 	}
 
 	// The feature a card is behind. Go To Target has none of its own: it points
@@ -392,8 +422,9 @@ namespace Waila::UI
 		}
 
 		// Go To Target. A press is consumed every tick, so one made while it cannot
-		// act does not wait for later. The place closes when the switch is turned
-		// off or when its card's feature goes off.
+		// act does not wait for later. A place is closed only when the switch is
+		// turned off or when its card's feature goes off: looking away or a card
+		// that hides leaves it be.
 		// A press made while the loader overlay is open is dropped: the cursor is
 		// the overlay's and the camera is frozen, so there is nothing to aim at.
 		// The same goes for the Escape menu and any screen with the game's cursor
@@ -407,8 +438,7 @@ namespace Waila::UI
 				&& (m_self->hooks->GameMenu->GetUIState() & (PLUGIN_UI_PAUSE_MENU | PLUGIN_UI_CURSOR_UP)))
 				goRequested = false;
 		}
-		if (m_goPlaceKey && (!m_goEnabled.load() || !TargetOn(m_goPlaceKind)))
-			CloseGoPlace();
+		CloseGoPlaces(!m_goEnabled.load());
 
 		// With every card off there is nothing to aim at. Drop what the last
 		// card left, once, so nothing stale shows when one comes back.
@@ -422,7 +452,6 @@ namespace Waila::UI
 					m_pendingCard.Clear();
 				}
 				Waila::RailDetector::Reset();
-				CloseGoPlace();
 				if (m_widgetVisible && m_self->hooks && m_self->hooks->UI && m_widgetHandle)
 				{
 					m_self->hooks->UI->SetWidgetVisible(m_widgetHandle, false);

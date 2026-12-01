@@ -59,7 +59,7 @@ namespace Waila::UI
 		void RegisterGoKey();
 		void UnregisterGoKey();
 		void StartGoPlace(const Waila::UI::CardModel& card, SDK::AActor* actor, Target kind);
-		void CloseGoPlace();
+		void CloseGoPlaces(bool all);
 		static bool TargetOn(Target kind);
 		void UpdateWindowHints(float width, float height);
 
@@ -97,8 +97,18 @@ namespace Waila::UI
 		std::atomic<bool> m_goEnabled{ true };
 		std::atomic<bool> m_goRequested{ false };
 		char              m_goKeyName[64] = {};   // as registered; the loader unregisters by it
-		uint64_t          m_goPlaceKey    = 0;    // Tick only: the place handed to Go to Item, 0 = none
-		Target            m_goPlaceKind   = Target::None;   // Tick only: the card it started from
+
+		// Tick only: the places WAILA handed to Go to Item, kept to close them when
+		// the switch or their card's feature goes off. Not a table of what is
+		// tracked: Go to Item owns that, and a key it dropped is pruned on the next press.
+		struct GoPlace
+		{
+			uint64_t key;
+			Target   kind;           // the card it started from
+			double   x, y, z;        // the building's position, to not mark it twice
+		};
+		static constexpr size_t kMaxGoPlaces = 16;
+		std::vector<GoPlace> m_goPlaces;
 
 		// Built by Tick (game thread), consumed by RenderWidget (render thread).
 		// The model holds no engine pointers, so the render side never touches a
