@@ -48,7 +48,7 @@ The Go To Target key works through the [Go to Item](https://github.com/StarRuptu
 ## Requirements
 
 - Visual Studio 2022 (MSVC v143, C++20)
-- [StarRupture-Plugin-SDK](https://github.com/AlienXAXS/StarRupture-Plugin-SDK)
+- [StarRupture-Plugin-SDK](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-SDK)
 - StarRupture with ModLoader 1.24.0 or newer installed
 - On game build 130045, ModLoader v1.27.0 or newer keeps the Cargo Sender card and the send rates on the rail card. With an older loader whose version object map does not cover your game build, they stay off.
 
@@ -57,8 +57,8 @@ The Go To Target key works through the [Go to Item](https://github.com/StarRuptu
 Put the plugin next to `StarRupture-Plugin-SDK` and clone both with `--recursive`, so the game SDK submodules come along:
 
 ```
-git clone --recursive https://github.com/AlienXAXS/StarRupture-Plugin-SDK.git
-git clone --recursive https://github.com/AlienXAXS/StarRupture-Plugin-WAILA.git
+git clone --recursive https://github.com/StarRupture-ModLoader/StarRupture-Plugin-SDK.git
+git clone --recursive https://github.com/StarRupture-ModLoader/StarRupture-Plugin-WAILA.git
 ```
 
 ```
@@ -162,7 +162,7 @@ This project is provided as-is for modding purposes. See the StarRupture ModLoad
 
 ## Reporting Bugs
 
-Found a bug? [Report it on GitHub](https://github.com/AlienXAXS/StarRupture-Plugin-WAILA/issues) and attach your `ModLoader.log` (in `<game>\StarRupture\Binaries\Win64\ModLoader\Logs\`).
+Found a bug? [Report it on GitHub](https://github.com/StarRupture-ModLoader/StarRupture-Plugin-WAILA/issues) and attach your `ModLoader.log` (in `<game>\StarRupture\Binaries\Win64\ModLoader\Logs\`).
 
 ## Credits
 
