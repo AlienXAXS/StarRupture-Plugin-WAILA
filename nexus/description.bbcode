@@ -4,7 +4,7 @@ Shows a live card for the building under your crosshair: what it is making, what
 
 [b]Client-side only[/b]
 
-[b]Use it:[/b] look at a building. The card appears while your crosshair is on a supported one. There is nothing to open and no key to press. It works in a loaded save, on foot or from the building drone.
+[b]Use it:[/b] look at a building. The card appears while your crosshair is on a supported one. There is nothing to open. To be pointed at a building, aim at it and press the [b]middle mouse button[/b], the same button as ping (rebindable on the config page, F2). The [b]Go to Item[/b] plugin marks it and keeps the mark until you untick it there ✦. Without Go to Item the key does nothing. It works in a loaded save, on foot or from the building drone.
 
 [line]
 
@@ -21,7 +21,7 @@ Shows a live card for the building under your crosshair: what it is making, what
 Inspired by the classic Minecraft WAILA mod. The card shows the building's icon and name, a status, and its description line (optional), then what that kind of building is doing right now.
 
 [list]
-[*][b]Crafters[/b] — the recipe as input tiles leading to the output tile, each with its count. Over each input tile, a figure shows how many it needs per minute at the machine's speed. An input the machine is short of is dimmed with a red outline and a red "short N/min" under it: its need minus what has arrived in the machine's input store over the last minute, measured while you look at the machine, so it takes about 20 seconds of looking before it shows. While it runs, the header counts down to the next item; otherwise it reads Starved, Output full or Idle (no recipe set), and No power when the machine has no electricity (no input is blamed then). Shows output per minute, at the machine's live speed, and the cycle time, plus a speed chip when the machine is not at 1x.
+[*][b]Crafters[/b] — the recipe as input tiles leading to the output tile, each with its count. Over each input tile, a figure shows how many it needs per minute at the machine's speed. An input the machine is short of is dimmed with a red outline and a red "short N/min" under it: its need minus what has arrived in the machine's input store over the last minute, measured while you look at the machine, so it takes about 20 seconds of looking before it shows. While it runs, the header counts down to the next item; otherwise it reads Starved, Output full or Idle (no recipe set), and No power when the machine has no electricity (no input is blamed then). Shows output per minute, at the machine's live speed, and the cycle time, plus a speed chip when the machine is not at 1x. The output tile shows the item's own icon, so Sulfuric Acid is no longer drawn with the Battery's icon.
 [*][b]Storage[/b] — up to six item stacks with their counts and how many more kinds there are, slots used out of total, and how full it is. Marked Full or Empty.
 [*][b]Power generators[/b] — grid status (On grid, Switched off, Off grid, or Overdrawn when the grid uses more than it generates), the building's own output, and the grid's generation, use and capacity.
 [*][b]Active and passive coolers[/b] — state (Idle, Working, No fuel or Too hot) and sockets connected out of total.
@@ -61,7 +61,17 @@ To move the card, look at a building and open the ModLoader window (F2), then dr
 
 [line]
 
+[size=5][b]Go to Item[/b][/size]
+
+The Go To Target key works through the Go to Item plugin, version 0.1.0 or newer: press it on a building and Go to Item marks it, showing the item a production building makes. Without Go to Item the key does nothing and the card works as usual. It also does nothing while the Escape menu, the map or another screen with the game's cursor is up.
+
+Go to Item: [url=https://github.com/StarRupture-ModLoader/StarRupture-Plugin-GoToItem]GitHub[/url], [url=https://www.nexusmods.com/starrupture/mods/161]Nexus[/url]
+
+[line]
+
 [size=5][b]Installation[/b][/size]
+
+You can now install and update WAILA from the mod loader's Browse list. To install by hand instead:
 
 [list=1]
 [*]Download the latest file from the [b]Files[/b] tab
@@ -72,6 +82,8 @@ To move the card, look at a building and open the ModLoader window (F2), then dr
 [/list]
 
 Requires [url=https://www.nexusmods.com/starrupture/mods/89]AlienX's Mod Loader[/url]: ModLoader 1.24.0 or newer. On an older loader the plugin shows "Needs loader" and stays off.
+
+On game build 130045, use ModLoader v1.27.0 or newer to keep the Cargo Sender card and the send rates on the rail card. With an older loader whose version object map does not cover your game build, they stay off.
 
 The icons on the card come from the loader's image library, which is part of that loader release. Icons are drawn sharper, and the item icons on a drone rail card are larger so they are easier to read. Icons also follow the overlay font size, and the card widens to fit them.
 
